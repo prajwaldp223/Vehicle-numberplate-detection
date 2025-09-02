@@ -1,0 +1,8 @@
+flask==3.1.2
+ultralytics==8.3.191
+opencv-python==4.12.0.88
+pillow==11.3.0
+numpy==2.2.6
+easyocr==1.7.2
+google-cloud-vision==3.7.4
+

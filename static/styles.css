@@ -1,0 +1,144 @@
+/* Base */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+body {
+    background: radial-gradient(1200px 600px at 20% 0%, #10131a 0, #0b0d12 60%),
+        linear-gradient(180deg, #0b0d12 0, #0b0d12 100%);
+    color: #e5e7eb;
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Layout */
+.container {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.centered {
+    display: grid;
+    place-items: center;
+}
+
+.card {
+    background: rgba(13, 16, 24, 0.8);
+    border: 1px solid #1f232b;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(6px);
+}
+
+h1,
+h3 {
+    margin: 0 0 12px 0;
+    text-align: center;
+    letter-spacing: 0.3px;
+}
+
+p.desc {
+    color: #9aa4b2;
+    text-align: center;
+}
+
+/* Form */
+form {
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* File input styling */
+.file-input {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    background: #0e131b;
+    border: 1px dashed #2a3040;
+    color: #cbd5e1;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.file-input:hover {
+    border-color: #3b82f6;
+    color: #ffffff;
+}
+
+.file-input input[type=file] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Buttons */
+.btn {
+    background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: transform .05s ease, box-shadow .2s ease;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, .35);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(37, 99, 235, .45);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Media */
+img.preview {
+    display: none;
+    max-width: 100%;
+    border-radius: 12px;
+    border: 1px solid #1f232b;
+    margin-top: 10px;
+}
+
+/* Result list */
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.list li {
+    padding: 6px 0;
+    border-bottom: 1px dashed #1f232b;
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Plate Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        footer {
+            color: #6b7280;
+            margin-top: 20px;
+            font-size: 12px;
+            text-align: center;
+        }
+    </style>
+    <script>
+        function onFileChange(ev) {
+            const file = ev.target.files[0];
+            const img = document.getElementById('preview');
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = e => { img.src = e.target.result; img.style.display = 'block'; };
+                reader.readAsDataURL(file);
+            } else { img.src = ''; img.style.display = 'none'; }
+        }
+    </script>
+    <style>
+        #preview {
+            display: none;
+            max-width: 100%;
+            border-radius: 12px;
+            border: 1px solid #1f232b;
+            margin-top: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="container centered">
+        <div class="card" style="max-width:720px; width:100%">
+            <h1>Vehicle Number Plate Detector</h1>
+            <p class="desc">Upload an image. The server will detect plates using YOLOv11 and read text using OCR.</p>
+            <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+                <label class="file-input">
+                    <input type="file" name="image" accept="image/*" onchange="onFileChange(event)" required>
+                    Choose an image…
+                </label>
+                <img id="preview" class="preview" alt="Preview" />
+                <div class="actions"><button type="submit" class="btn">Detect</button></div>
+            </form>
+        </div>
+        <footer>
+            <span>Status: <a href="{{ url_for('healthz') }}" target="_blank">health</a></span>
+        </footer>
+    </div>
+</body>
+
+</html>
